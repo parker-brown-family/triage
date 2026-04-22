@@ -61,6 +61,27 @@ Exploration markers win when present (they signal non-commitment).
 Constraints win over directives (negation inverts intent). Question marks
 win when directive signal is weak. Otherwise highest hit count wins.
 
+## Custom patterns
+
+Extend the defaults by merging your own regex list into a single
+category. Unspecified categories fall back to the built-in set.
+
+```ts
+import { classify, DEFAULT_PATTERNS } from "@parker-brown-family/triage";
+
+const patterns = {
+  ...DEFAULT_PATTERNS,
+  directive: [
+    ...DEFAULT_PATTERNS.directive,
+    /\bship\b/i,
+    /\broll\s+out\b/i,
+  ],
+};
+
+classify("Ship the new pricing page by Friday.", { patterns });
+// { label: "directive", ... }
+```
+
 ## Provenance
 
 Pattern set originally ported from
