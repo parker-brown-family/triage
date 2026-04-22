@@ -1,0 +1,42 @@
+{
+  "name": "@parker-brown-family/triage",
+  "version": "0.0.1",
+  "description": "Deterministic regex-based intent classifier. Labels an utterance as directive, constraint, question, preference, or exploration without calling an LLM.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns.d.ts",
+      "import": "./dist/patterns.js"
+    }
+  },
+  "bin": {
+    "triage": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "test:fast": "bun test",
+    "test:slow": "bun test --coverage",
+    "prepublishOnly": "bun run test:fast && bun run build"
+  },
+  "keywords": ["classifier", "intent", "regex", "triage", "nlp", "deterministic", "zero-llm"],
+  "author": "Parker Brown",
+  "repository": { "type": "git", "url": "git+https://github.com/parker-brown-family/triage.git" },
+  "bugs": { "url": "https://github.com/parker-brown-family/triage/issues" },
+  "homepage": "https://github.com/parker-brown-family/triage#readme",
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}
